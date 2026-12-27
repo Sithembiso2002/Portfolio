@@ -1,0 +1,581 @@
+/* ═══════════════════════════════════════
+   SKILLS SECTION — gradient studio + cards
+   ═══════════════════════════════════════ */
+
+.skills-section {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #050712 0%,
+    #0a0d1f 28%,
+    #111530 56%,
+    #161b3a 76%,
+    #0a0d1c 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 6.5rem 4.6vw 7.5rem;
+  /* clip instead of hidden so position: sticky on the left panel keeps working */
+  overflow: clip;
+}
+
+/* Subtle grain / dot texture to prevent flat gradient look */
+.skills-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 0.6px,
+    transparent 0.6px
+  );
+  background-size: 26px 26px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Left-side image collage background ── */
+.skills-bg-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bg-tile {
+  position: absolute;
+  border-radius: 22px;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(35%) contrast(1.08) brightness(0.42)
+    hue-rotate(205deg) saturate(0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  opacity: 0.55;
+}
+
+.bg-tile-1 {
+  top: 8%;
+  left: -4%;
+  width: 280px;
+  height: 380px;
+  transform: rotate(-5deg);
+  background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80');
+}
+
+.bg-tile-2 {
+  top: 34%;
+  left: 18%;
+  width: 240px;
+  height: 300px;
+  transform: rotate(4deg);
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80');
+}
+
+.bg-tile-3 {
+  bottom: 6%;
+  left: -2%;
+  width: 260px;
+  height: 240px;
+  transform: rotate(2deg);
+  background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80');
+}
+
+/* Dark scrim fading the collage into the section bg */
+.skills-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 18, 0.86) 0%,
+      rgba(5, 7, 18, 0.72) 55%,
+      rgba(5, 7, 18, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 18, 0.55) 0%,
+      rgba(5, 7, 18, 0.1) 40%,
+      rgba(5, 7, 18, 0.65) 100%
+    );
+}
+
+.skills-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 3.8rem;
+  align-items: start;
+}
+
+/* ── Sticky left panel ──────────────── */
+.skills-aside {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  padding: 1.6rem 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 13, 30, 0.82),
+    rgba(7, 9, 20, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.skills-kicker {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8288a8;
+  margin-bottom: 0.9rem;
+}
+
+.skills-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.7rem, 2.2vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #f4f5fb;
+  margin-bottom: 0.9rem;
+}
+
+.skills-heading .accent {
+  color: #a78bfa;
+}
+
+.skills-intro {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #9ea2bd;
+  margin-bottom: 1.4rem;
+}
+
+.skills-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.95rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 0.42rem;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.legend-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.legend-body strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e6e8f4;
+}
+
+.legend-body span {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #7e83a2;
+}
+
+.skills-note {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6c7089;
+  font-style: italic;
+}
+
+/* ── Right side: category cards ─────── */
+.skills-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.skill-card {
+  position: relative;
+  padding: 1.35rem 1.35rem 1.1rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 26, 52, 0.86),
+    rgba(12, 15, 32, 0.94)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease, box-shadow 0.35s ease;
+  min-width: 0;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(155, 140, 255, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 32px -10px rgba(124, 92, 255, 0.4);
+}
+
+.skill-card-wide {
+  grid-column: 1 / -1;
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.skill-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(124, 92, 255, 0.14);
+  border: 1px solid rgba(155, 140, 255, 0.32);
+  color: #cfc6ff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-card-title {
+  flex: 1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #f3f4fb;
+  min-width: 0;
+}
+
+.skill-card-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #666b88;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+/* Skill rows inside cards */
+.skill-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  transition: background 0.22s ease, border-color 0.22s ease;
+  min-width: 0;
+}
+
+.skill-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(155, 140, 255, 0.25);
+}
+
+.skill-row-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e6e8f4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.skill-row-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none;
+}
+
+.skill-row-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ── Soft skills card layout ────────── */
+.soft-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.1rem;
+}
+
+.soft-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  min-width: 0;
+}
+
+.soft-item-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8d84d8;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  margin-top: 0.18rem;
+}
+
+.soft-item-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #d6d8e6;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Responsive ─────────────────────── */
+@media (max-width: 1180px) {
+  .skills-wrap {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 2.6rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .skills-wrap {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  .skills-aside {
+    position: static;
+    top: auto;
+  }
+
+  .skills-bg-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 7, 18, 0.86) 0%,
+      rgba(5, 7, 18, 0.78) 60%,
+      rgba(5, 7, 18, 0.92) 100%
+    );
+  }
+}
+
+/* ── Mobile: keep 2-column card grid ── */
+@media (max-width: 720px) {
+  .skills-section {
+    padding: 4.5rem 5vw 5.5rem;
+  }
+
+  /* Stay 2-up — no more single-column collapse */
+  .skills-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .skill-card {
+    padding: 0.75rem 0.65rem 0.7rem;
+    border-radius: 14px;
+  }
+
+  .skill-card-head {
+    gap: 0.45rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-card-num {
+    width: 22px;
+    height: 22px;
+    font-size: 0.54rem;
+    border-radius: 7px;
+  }
+
+  .skill-card-title {
+    font-size: 0.76rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-card-count {
+    font-size: 0.54rem;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-card-list {
+    gap: 0.34rem;
+  }
+
+  .skill-row {
+    gap: 0.35rem;
+    padding: 0.3rem 0.38rem;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skill-row-name {
+    font-size: 0.7rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-row-badge {
+    gap: 0.26rem;
+    padding: 0.13rem 0.36rem;
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+
+  .skill-row-dot {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* 07: Professional Capabilities keeps full width, list stays 2 columns */
+  .skill-card-wide {
+    padding: 0.85rem 0.7rem 0.8rem;
+  }
+
+  .soft-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.5rem;
+  }
+
+  .soft-item {
+    gap: 0.35rem;
+    padding: 0.38rem 0.4rem;
+    border-radius: 8px;
+  }
+
+  .soft-item-num {
+    font-size: 0.48rem;
+    margin-top: 0.14rem;
+  }
+
+  .soft-item-text {
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  /* Legend + header tighten */
+  .skills-aside {
+    padding: 1.1rem 1rem;
+    border-radius: 16px;
+  }
+
+  .skills-heading {
+    font-size: 1.5rem;
+  }
+
+  .skills-intro {
+    font-size: 0.8rem;
+  }
+
+  .skills-legend {
+    gap: 0.6rem;
+  }
+
+  .legend-body strong {
+    font-size: 0.72rem;
+  }
+
+  .legend-body span {
+    font-size: 0.66rem;
+  }
+
+  .skills-note {
+    font-size: 0.68rem;
+  }
+
+  /* Background collage scaled down */
+  .bg-tile-1 {
+    width: 200px;
+    height: 280px;
+  }
+
+  .bg-tile-2 {
+    width: 180px;
+    height: 230px;
+  }
+
+  .bg-tile-3 {
+    width: 200px;
+    height: 190px;
+  }
+}
