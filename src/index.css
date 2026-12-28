@@ -338,7 +338,7 @@ a {
   transform: translateY(-6.6px) rotate(-45deg);
 }
 
-/* Mobile menu panel */
+/* Mobile menu panel (base — overridden by drawer rules below) */
 .nav-mobile {
   position: fixed;
   top: 76px;
@@ -444,8 +444,6 @@ a {
   }
 }
 
-
-
 /* ── Hero ───────────────────────────── */
 .hero {
   position: relative;
@@ -516,11 +514,9 @@ a {
   padding-bottom: 1.5vh;
 }
 
-/* Heading */
+/* Heading — single fluid formula for every viewport */
 .hero-heading {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  /* One fluid formula: ~25px at 320px · ~27px at 360px · ~30px at 420px
-     · ~48px at 768px · 70px cap on desktop, capped by viewport height */
   font-size: min(clamp(1.55rem, 5.2vw + 0.5rem, 4.4rem), 7.8vh);
   font-weight: 700;
   line-height: 1.13;
@@ -736,8 +732,6 @@ a {
 
 /* ── Hero Responsive ────────────────── */
 @media (max-width: 1100px) {
-
-
   .word-viewport {
     min-width: 5em;
   }
@@ -752,11 +746,6 @@ a {
 }
 
 @media (max-width: 900px) {
-  
-
-  
-  
-
   .hero {
     height: auto;
     min-height: 100vh;
@@ -772,11 +761,6 @@ a {
 
   .hero-left {
     padding-bottom: 0;
-  }
-
-  .hero-heading {
-    font-size: clamp(2.15rem, 8.4vw, 3.35rem);
-    line-height: 1.12;
   }
 
   .word-viewport {
@@ -822,8 +806,6 @@ a {
 }
 
 @media (max-width: 420px) {
-
-
   .word-viewport {
     min-width: 4.9em;
   }
@@ -1142,11 +1124,22 @@ a {
 }
 
 .nav-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: #f4f4fb;
+}
+
+.nav-mobile-brand-img {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 7px;
 }
 
 .nav-mobile-close {
@@ -1200,7 +1193,6 @@ a {
   }
 }
 
-
 /* ═══════════════════════════════════════
    MOBILE RESPONSIVENESS FIXES
    ═══════════════════════════════════════ */
@@ -1236,10 +1228,7 @@ html {
 }
 
 @media (max-width: 420px) {
-  
-
   .word-viewport {
     min-width: 4.8em;
   }
 }
-
