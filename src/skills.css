@@ -33,16 +33,10 @@
 }
 
 /* ── Left-side image collage background ── */
-.skills-bg-art {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 46%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
-}
+  .skills-bg-art {
+    width: 100%;
+    opacity: 0.45;
+  }
 
 .bg-tile {
   position: absolute;

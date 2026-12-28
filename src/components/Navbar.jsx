@@ -13,16 +13,20 @@ const prefersReduced = () =>
 function scrollToTarget(href) {
   const el = document.querySelector(href)
   if (!el) return
-  if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
-    window.__lenis.scrollTo(el, { duration: 1.25 })
+  const lenis = window.__lenis
+  if (lenis && typeof lenis.scrollTo === 'function') {
+    if (lenis.isStopped && typeof lenis.start === 'function') lenis.start()
+    lenis.scrollTo(el, { duration: 1.25 })
   } else {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 }
 
 function scrollToTop() {
-  if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
-    window.__lenis.scrollTo(0, { duration: 1.1 })
+  const lenis = window.__lenis
+  if (lenis && typeof lenis.scrollTo === 'function') {
+    if (lenis.isStopped && typeof lenis.start === 'function') lenis.start()
+    lenis.scrollTo(0, { duration: 1.1 })
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -309,12 +313,20 @@ export default function Navbar() {
   return (
     <>
       <header className={navbarClass} ref={navRef}>
-        <a
+                <a
           href="#"
           className="navbar-logo nav-anim"
           onClick={handleLogoClick}
           aria-label={`${profile.name} — back to top`}
         >
+          <img
+            src="/logo.png"
+            alt="logo"
+            className="navbar-logo-img"
+            width="50"
+            height="50"
+            decoding="async"
+          />
           <span>{profile.name}</span>
         </a>
 

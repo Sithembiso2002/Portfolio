@@ -883,6 +883,7 @@
     gap: 0.65rem;
     align-items: start;
   }
+ 
 
   /* Compact card chrome */
   .project-media {
@@ -1056,6 +1057,9 @@
 
   /* 3 secondary cards: make the odd one span full width on mobile */
   .projects-bento-four .project-secondary:last-child {
+    grid-column: 1 / -1;
+  }
+  .projects-right-col > .project-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
