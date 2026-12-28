@@ -206,7 +206,7 @@ export const profile = {
       status: 'Completed qualification',
     },
     {
-      qualification: 'Lesotho General Certificate of Secondary Education (LGCSE)',
+      qualification: 'National Senior Certificate (NSC)',
       institution: 'Matric — 2021',
       status: 'High school qualification',
     },
