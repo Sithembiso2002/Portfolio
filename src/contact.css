@@ -86,6 +86,7 @@
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(155, 140, 255, 0.45);
   transition: color 0.25s ease, border-color 0.25s ease;
+  overflow-wrap: anywhere;
 }
 
 .contact-header-link:hover {
@@ -114,6 +115,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 /* ── Direct info cards ──────────────── */
@@ -135,6 +137,7 @@
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
+  min-width: 0;
 }
 
 .contact-info-card.is-link:hover,
@@ -228,6 +231,7 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-width: 0;
 }
 
 .contact-form-row {
@@ -240,6 +244,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 
 .contact-field label {
@@ -330,6 +335,7 @@
 .contact-form-note {
   font-size: 0.78rem;
   color: #858aa8;
+  overflow-wrap: anywhere;
 }
 
 /* ── 3D Scene Shell ─────────────────── */
@@ -348,6 +354,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .contact-scene-canvas {
@@ -404,12 +411,13 @@
   font-size: 0.74rem;
   letter-spacing: 0.04em;
   color: #8b90ad;
+  text-align: center;
 }
 
 /* ── Responsive ─────────────────────── */
 @media (max-width: 1080px) {
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-scene-canvas {
@@ -555,5 +563,247 @@
     padding: 0.32rem 0.6rem;
     right: 12px;
     bottom: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-section {
+    padding: 3.4rem 4vw 4rem;
+  }
+
+  .contact-header {
+    margin-bottom: 2rem;
+  }
+
+  .contact-heading {
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    margin-bottom: 0.7rem;
+  }
+
+  .contact-header-info {
+    font-size: 0.74rem;
+    gap: 0.28rem;
+    line-height: 1.4;
+    padding: 0 0.5rem;
+  }
+
+  .contact-info-grid,
+  .contact-form-row {
+    gap: 0.45rem;
+  }
+
+  .contact-info-card {
+    padding: 0.6rem 0.55rem 0.55rem;
+    border-radius: 11px;
+    gap: 0.32rem;
+  }
+
+  .contact-info-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .contact-info-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .contact-info-label {
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-info-value {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .contact-copy-btn {
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  .contact-copy-btn svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .contact-form {
+    padding: 0.85rem;
+    border-radius: 15px;
+    gap: 0.75rem;
+  }
+
+  .contact-field label {
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+
+  .contact-field input,
+  .contact-field textarea {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.74rem;
+    border-radius: 9px;
+  }
+
+  .contact-field textarea {
+    min-height: 82px;
+  }
+
+  .contact-submit {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+
+  .contact-submit-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .contact-form-note {
+    font-size: 0.64rem;
+  }
+
+  .contact-scene-canvas {
+    height: 300px;
+    min-height: 280px;
+  }
+
+  .contact-scene-foot {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.62rem;
+  }
+
+  .postbox-hint {
+    font-size: 0.5rem;
+    padding: 0.26rem 0.5rem;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+/* ── Ultra-small phones (Galaxy Fold cover / iPhone SE 1st gen) ── */
+@media (max-width: 340px) {
+  .contact-section {
+    padding: 3rem 4vw 3.4rem;
+  }
+
+  .contact-header {
+    margin-bottom: 1.7rem;
+  }
+
+  .contact-heading {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-header-info {
+    font-size: 0.68rem;
+    gap: 0.22rem;
+    padding: 0 0.3rem;
+  }
+
+  .contact-info-grid,
+  .contact-form-row {
+    gap: 0.4rem;
+  }
+
+  .contact-info-card {
+    padding: 0.52rem 0.48rem 0.5rem;
+    gap: 0.28rem;
+    border-radius: 10px;
+  }
+
+  .contact-info-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .contact-info-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .contact-info-label {
+    font-size: 0.42rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-info-value {
+    font-size: 0.62rem;
+    line-height: 1.28;
+  }
+
+  .contact-copy-btn {
+    top: 0.35rem;
+    right: 0.35rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+  }
+
+  .contact-copy-btn svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  .contact-form {
+    padding: 0.75rem;
+    border-radius: 13px;
+    gap: 0.65rem;
+  }
+
+  .contact-field label {
+    font-size: 0.48rem;
+  }
+
+  .contact-field input,
+  .contact-field textarea {
+    padding: 0.48rem 0.55rem;
+    font-size: 0.68rem;
+    border-radius: 8px;
+  }
+
+  .contact-field textarea {
+    min-height: 72px;
+  }
+
+  .contact-submit {
+    padding: 0.68rem 0.8rem;
+    font-size: 0.7rem;
+    border-radius: 9px;
+    gap: 0.4rem;
+  }
+
+  .contact-submit-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .contact-form-note {
+    font-size: 0.58rem;
+  }
+
+  .contact-scene-canvas {
+    height: 250px;
+    min-height: 230px;
+  }
+
+  .contact-scene-foot {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.58rem;
+  }
+
+  .postbox-hint {
+    font-size: 0.46rem;
+    padding: 0.22rem 0.44rem;
+    right: 8px;
+    bottom: 8px;
   }
 }

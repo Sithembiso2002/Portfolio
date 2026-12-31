@@ -40,6 +40,15 @@
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 0.7fr);
   gap: 3rem;
   padding-bottom: 3.4rem;
+  min-width: 0;
+}
+
+.footer-brand {
+  min-width: 0;
+}
+
+.footer-col {
+  min-width: 0;
 }
 
 .footer-name {
@@ -51,6 +60,8 @@
   color: #f4f4f9;
   margin-bottom: 0.7rem;
   transition: color 0.22s ease;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .footer-name:hover {
@@ -63,6 +74,7 @@
   color: #989cb8;
   max-width: 36ch;
   margin-bottom: 1.1rem;
+  overflow-wrap: anywhere;
 }
 
 .footer-loc {
@@ -72,6 +84,7 @@
   gap: 0.45rem;
   font-size: 0.8rem;
   color: #7c819e;
+  max-width: 100%;
 }
 
 .footer-loc-sep {
@@ -109,6 +122,10 @@
   gap: 0.7rem;
 }
 
+.footer-links li {
+  min-width: 0;
+}
+
 .footer-links a {
   position: relative;
   display: inline-flex;
@@ -118,6 +135,8 @@
   color: #b9bdd4;
   padding-bottom: 1px;
   transition: color 0.22s ease;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .footer-links a::after {
@@ -143,6 +162,7 @@
   font-size: 0.74rem;
   color: #666b88;
   transition: color 0.22s ease, transform 0.22s ease;
+  flex: none;
 }
 
 .footer-links a:hover .footer-ext {
@@ -161,14 +181,19 @@
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 0.78rem;
   color: #767b97;
+  min-width: 0;
 }
 
 .footer-copy {
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .footer-built {
   color: #666b88;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .footer-top-btn {
@@ -187,6 +212,7 @@
   cursor: pointer;
   transition: border-color 0.25s ease, color 0.25s ease,
     background 0.25s ease, transform 0.2s ease;
+  flex: none;
 }
 
 .footer-top-btn:hover {
@@ -213,6 +239,8 @@
   pointer-events: none;
   margin-top: 0.8rem;
   margin-bottom: -0.1em;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 /* Focus */
@@ -226,7 +254,7 @@
 /* ── Responsive ─────────────────────── */
 @media (max-width: 900px) {
   .footer-main {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2.4rem;
   }
 
@@ -241,7 +269,7 @@
   }
 
   .footer-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.2rem;
     padding-bottom: 2.6rem;
   }
@@ -250,5 +278,130 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.85rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer {
+    padding: 3rem 4vw 0;
+  }
+
+  .footer-main {
+    gap: 1.7rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-name {
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-role {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-loc {
+    font-size: 0.68rem;
+    gap: 0.3rem;
+  }
+
+  .footer-col-title {
+    font-size: 0.56rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-links {
+    gap: 0.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom {
+    padding: 1rem 0;
+    font-size: 0.66rem;
+    gap: 0.65rem;
+  }
+
+  .footer-top-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.64rem;
+  }
+
+  /* Watermark: floor was 3.4rem (~54px) → overflowed 290px container */
+  .footer-watermark {
+    font-size: clamp(2.4rem, 11vw, 13rem);
+    margin-top: 0.5rem;
+  }
+}
+
+/* ── Ultra-small phones (Galaxy Fold cover / iPhone SE 1st gen) ── */
+@media (max-width: 340px) {
+  .footer {
+    padding: 2.6rem 4vw 0;
+  }
+
+  .footer-main {
+    gap: 1.4rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .footer-name {
+    font-size: 1rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .footer-role {
+    font-size: 0.72rem;
+    line-height: 1.48;
+    margin-bottom: 0.65rem;
+  }
+
+  .footer-loc {
+    font-size: 0.62rem;
+    gap: 0.24rem;
+  }
+
+  .footer-tz {
+    font-size: 0.56rem;
+  }
+
+  .footer-col-title {
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.65rem;
+  }
+
+  .footer-links {
+    gap: 0.42rem;
+  }
+
+  .footer-links a {
+    font-size: 0.74rem;
+    gap: 0.32rem;
+  }
+
+  .footer-ext {
+    font-size: 0.66rem;
+  }
+
+  .footer-bottom {
+    padding: 0.85rem 0;
+    font-size: 0.6rem;
+    gap: 0.55rem;
+  }
+
+  .footer-top-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.58rem;
+    gap: 0.32rem;
+  }
+
+  .footer-watermark {
+    font-size: clamp(2rem, 10vw, 13rem);
+    margin-top: 0.4rem;
   }
 }

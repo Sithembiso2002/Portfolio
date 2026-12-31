@@ -12,7 +12,7 @@ export const profile = {
   email: 'sehlabanesethembiso@gmail.com',
   github: 'https://github.com/Sithembiso2002',
   linkedin: 'https://www.linkedin.com/', // replace with your LinkedIn URL
-  cvUrl: '', // set to '/Sethembiso-Sehlabane-CV.pdf' after placing the PDF in /public
+    cvUrl: '/Sethembiso-Sehlabane-CV.pdf',
   
   nav: [
     { label: 'Work', href: '#work', active: true },

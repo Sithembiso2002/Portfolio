@@ -25,6 +25,13 @@ const ICONS = {
       <path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.5c0-1.31-.03-3-1.86-3-1.86 0-2.14 1.42-2.14 2.9V21H9z" />
     </svg>
   ),
+  download: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12" />
+      <path d="m7 11 5 5 5-5" />
+      <path d="M5 20h14" />
+    </svg>
+  ),
 }
 
 function hexToRgbParts(hex) {
@@ -77,6 +84,17 @@ export default function HeroDock() {
       external: true,
     },
   ]
+
+  if (profile.cvUrl) {
+    items.push({
+      key: 'cv',
+      label: 'Download CV',
+      href: profile.cvUrl,
+      color: '#fbbf24',
+      icon: 'download',
+      download: true,
+    })
+  }
 
   useEffect(() => {
     const dock = dockRef.current
@@ -249,6 +267,7 @@ export default function HeroDock() {
             '--dot-rgb': hexToRgb(it.color),
           }}
           {...(it.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+          {...(it.download ? { download: '' } : {})}
         >
           <span className="hero-dock-icon" aria-hidden="true">
             {ICONS[it.icon]}

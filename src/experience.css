@@ -67,6 +67,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   margin-bottom: 1.4rem;
+  max-width: 100%;
 }
 
 .exp-pill-icon {
@@ -74,6 +75,7 @@
   height: 16px;
   color: #a78bfa;
   display: inline-flex;
+  flex: none;
 }
 
 .exp-pill-icon svg {
@@ -88,6 +90,7 @@
   letter-spacing: -0.035em;
   line-height: 1.1;
   color: #f6f6fb;
+  overflow-wrap: anywhere;
 }
 
 .exp-heading .accent {
@@ -245,6 +248,7 @@
   column-gap: 1.8rem;
   padding: 3.2rem 0;
   z-index: 3;
+  min-width: 0;
 }
 
 .timeline-center {
@@ -253,6 +257,7 @@
   align-items: center;
   justify-content: center;
   z-index: 4;
+  min-width: 0;
 }
 
 .timeline-connector {
@@ -289,6 +294,7 @@
     inset 0 0 14px rgba(var(--node-rgb), 0.28);
   color: #ffffff;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
+  flex: none;
 }
 
 .timeline-row.is-active .timeline-node {
@@ -363,6 +369,7 @@
   display: flex;
   justify-content: flex-end;
   perspective: 1000px;
+  min-width: 0;
 }
 
 .spotlight-card {
@@ -382,6 +389,7 @@
   transform-style: preserve-3d;
   will-change: transform;
   transition: border-color 0.3s ease, box-shadow 0.35s ease;
+  min-width: 0;
 }
 
 .spotlight-card:hover {
@@ -396,12 +404,14 @@
   justify-content: space-between;
   gap: 0.8rem;
   margin-bottom: 1rem;
+  min-width: 0;
 }
 
 .exp-stars {
   display: inline-flex;
   gap: 0.28rem;
   color: #e9e9f4;
+  flex: none;
 }
 
 .exp-stars svg {
@@ -417,6 +427,9 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(var(--node-rgb), 0.9);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .spotlight-quote {
@@ -425,17 +438,20 @@
   line-height: 1.65;
   color: #dcdce9;
   margin-bottom: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 .spotlight-brand {
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  min-width: 0;
 }
 
 .spotlight-brand-mark {
   width: 34px;
   height: 34px;
+  flex: none;
   border-radius: 9px;
   display: inline-flex;
   align-items: center;
@@ -456,6 +472,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.25;
+  min-width: 0;
 }
 
 .spotlight-brand-text strong {
@@ -464,23 +481,27 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   color: rgb(var(--node-rgb));
+  overflow-wrap: anywhere;
 }
 
 .spotlight-brand-text span {
   font-size: 0.72rem;
   color: #8e93b0;
+  overflow-wrap: anywhere;
 }
 
 /* ── Right: Details ─────────────────── */
 .timeline-right {
   display: flex;
   justify-content: flex-start;
+  min-width: 0;
 }
 
 .timeline-detail {
   width: 100%;
   max-width: 520px;
   padding-left: 0.4rem;
+  min-width: 0;
 }
 
 .detail-role {
@@ -492,6 +513,7 @@
   color: #f5f5fa;
   margin-bottom: 0.65rem;
   transition: color 0.3s ease, text-shadow 0.3s ease;
+  overflow-wrap: anywhere;
 }
 
 .timeline-row.is-active .detail-role {
@@ -508,6 +530,13 @@
   font-weight: 500;
   color: #b5b8cf;
   margin-bottom: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.detail-date > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .detail-date-icon {
@@ -515,6 +544,7 @@
   height: 15px;
   display: inline-flex;
   color: rgb(var(--node-rgb));
+  flex: none;
 }
 
 .detail-date-icon svg {
@@ -527,6 +557,7 @@
   font-size: 0.88rem;
   color: #8e93b0;
   margin-bottom: 1.15rem;
+  overflow-wrap: anywhere;
 }
 
 .detail-label {
@@ -535,6 +566,7 @@
   font-style: italic;
   color: #8f94b2;
   margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
 }
 
 .detail-list {
@@ -554,6 +586,13 @@
   font-size: 0.92rem;
   line-height: 1.55;
   color: #d4d5e6;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.exp-bullet > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bullet-dot {
@@ -573,6 +612,8 @@
   background: rgba(var(--node-rgb), 0.1);
   border: 1px solid rgba(var(--node-rgb), 0.32);
   color: #ecebff;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .detail-callout-icon {
@@ -683,5 +724,340 @@
   .spark-halo,
   .spark-star {
     animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .experience-section {
+    padding: 3.4rem 4vw 4.2rem;
+  }
+
+  .experience-header {
+    margin-bottom: 2rem;
+  }
+
+  .exp-heading {
+    font-size: 1.6rem;
+  }
+
+  .exp-pill {
+    padding: 0.38rem 0.8rem;
+    font-size: 0.68rem;
+    margin-bottom: 0.8rem;
+    gap: 0.45rem;
+  }
+
+  .exp-pill-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .timeline-rail,
+  .timeline-beam,
+  .timeline-spark {
+    left: 20px;
+  }
+
+  .timeline-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding: 1.5rem 0;
+  }
+
+  .timeline-node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .timeline-node-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .timeline-node-ring {
+    inset: -6px;
+  }
+
+  .detail-role {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .detail-date {
+    font-size: 0.7rem;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .detail-date-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .detail-org {
+    font-size: 0.72rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .detail-label {
+    font-size: 0.68rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-list {
+    gap: 0.45rem;
+  }
+
+  .exp-bullet {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    gap: 0.5rem;
+  }
+
+  .bullet-dot {
+    width: 5px;
+    height: 5px;
+    margin-top: 6px;
+  }
+
+  .detail-callout {
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    margin-top: 0.85rem;
+  }
+
+  .detail-callout-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-left {
+    margin-top: 0.95rem;
+  }
+
+  .spotlight-card {
+    padding: 0.85rem 0.85rem 0.75rem;
+    border-radius: 13px;
+  }
+
+  .spotlight-top {
+    margin-bottom: 0.55rem;
+    gap: 0.5rem;
+  }
+
+  .exp-stars {
+    gap: 0.16rem;
+  }
+
+  .exp-stars svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .spotlight-type {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .spotlight-quote {
+    font-size: 0.72rem;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+
+  .spotlight-brand {
+    gap: 0.55rem;
+  }
+
+  .spotlight-brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+    border-radius: 7px;
+  }
+
+  .spotlight-brand-text strong {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+
+  .spotlight-brand-text span {
+    font-size: 0.58rem;
+  }
+
+  .timeline-end {
+    height: 22px;
+  }
+
+  .timeline-end span {
+    left: 20px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+  }
+}
+
+/* ── Ultra-small phones (Galaxy Fold cover / iPhone SE 1st gen) ── */
+@media (max-width: 340px) {
+  .experience-section {
+    padding: 2.8rem 4vw 3.6rem;
+  }
+
+  .experience-header {
+    margin-bottom: 1.6rem;
+  }
+
+  .exp-heading {
+    font-size: 1.35rem;
+  }
+
+  .exp-pill {
+    padding: 0.32rem 0.65rem;
+    font-size: 0.6rem;
+    margin-bottom: 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .exp-pill-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-row {
+    column-gap: 0.55rem;
+    padding: 1.2rem 0;
+  }
+
+  .timeline-node {
+    width: 30px;
+    height: 30px;
+  }
+
+  .timeline-node-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .timeline-node-ring {
+    inset: -5px;
+  }
+
+  .detail-role {
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .detail-date {
+    font-size: 0.62rem;
+    gap: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .detail-date-icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .detail-org {
+    font-size: 0.64rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .detail-label {
+    font-size: 0.6rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .detail-list {
+    gap: 0.38rem;
+  }
+
+  .exp-bullet {
+    font-size: 0.66rem;
+    line-height: 1.42;
+    gap: 0.42rem;
+  }
+
+  .bullet-dot {
+    width: 4px;
+    height: 4px;
+    margin-top: 5px;
+  }
+
+  .detail-callout {
+    padding: 0.55rem 0.65rem;
+    border-radius: 9px;
+    margin-top: 0.7rem;
+  }
+
+  .detail-callout-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .timeline-left {
+    margin-top: 0.75rem;
+  }
+
+  .spotlight-card {
+    padding: 0.7rem 0.7rem 0.62rem;
+    border-radius: 11px;
+  }
+
+  .spotlight-top {
+    margin-bottom: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .exp-stars {
+    gap: 0.12rem;
+  }
+
+  .exp-stars svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .spotlight-type {
+    font-size: 0.44rem;
+    letter-spacing: 0.08em;
+  }
+
+  .spotlight-quote {
+    font-size: 0.64rem;
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+  }
+
+  .spotlight-brand {
+    gap: 0.45rem;
+  }
+
+  .spotlight-brand-mark {
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
+    border-radius: 6px;
+  }
+
+  .spotlight-brand-text strong {
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+  }
+
+  .spotlight-brand-text span {
+    font-size: 0.5rem;
+  }
+
+  .timeline-end {
+    height: 18px;
+  }
+
+  .timeline-end span {
+    top: 3px;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
   }
 }

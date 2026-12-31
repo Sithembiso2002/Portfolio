@@ -162,11 +162,6 @@ export default function Hero() {
             <a href="#work" className="hero-btn" ref={btnRef}>
               {profile.cta}
             </a>
-            {profile.cvUrl && (
-              <a href={profile.cvUrl} download className="hero-btn-secondary">
-                Download CV
-              </a>
-            )}
           </div>
         </div>
 

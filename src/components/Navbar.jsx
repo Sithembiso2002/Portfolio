@@ -319,14 +319,14 @@ export default function Navbar() {
           onClick={handleLogoClick}
           aria-label={`${profile.name} — back to top`}
         >
-          <img
-            src="/logo.png"
-            alt="logo"
-            className="navbar-logo-img"
-            width="50"
-            height="50"
-            decoding="async"
-          />
+                    <img
+                  src="/logo.png"
+                  alt="logo"
+                  className="navbar-logo-img"
+                  width="30"
+                  height="30"
+                  decoding="async"
+                />
           <span>{profile.name}</span>
         </a>
 
